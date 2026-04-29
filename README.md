@@ -6,6 +6,8 @@
 
 ![image](ciptamurimain.png)
 
+**Live Project:** [ciptamuri.com](https://ciptamuri.com)
+
 ---
 
 **Description:**
@@ -66,11 +68,13 @@ A full-stack digital waste banking platform built for Cipta Muri, a community re
 
 ---
 
-# 2. Soedirman Student Summit 2025 (S3 2025) — Official Event Website
+## 2. Soedirman Student Summit 2025 (S3 2025) — Official Event Website
 
 **Tech Stack:** SvelteKit 2 · Svelte 5 · TypeScript · TailwindCSS 4 · Vite 6 · Swiper.js · `@sveltejs/adapter-static` (SSG)
 
 ![image](s3_main.png)
+
+**Live Project:** [soedirmanstudentsummit.unsoed.ac.id](https://soedirmanstudentsummit.unsoed.ac.id)
 
 **Description:**
 A fully static, multi-page event portal built for the Soedirman Student Summit 2025 (S3 2025) at Universitas Jenderal Soedirman (UNSOED), Indonesia. The site serves as the central digital hub for the event — presenting the university's 12 faculties, 6+ student organizations (UKM), regional student associations (Paguyuban), the event committee, sponsors, and a new-student guide (Gensoed Guide). Deployed as a pre-rendered static site for zero-runtime cost and instant global performance.
@@ -105,11 +109,13 @@ A fully static, multi-page event portal built for the Soedirman Student Summit 2
 
 ---
 
-# 3. Hieren Company — Renewable Energy Corporate Website
+## 3. Hieren Company — Renewable Energy Corporate Website
 
 **Tech Stack:** Astro 5 · Tailwind CSS v4 · TypeScript · AOS (Animate On Scroll) · Vercel
 
 ![image](hieren_main.png)
+
+**Live Project:** [hieren.id](https://hieren.id)
 
 **Description:**
 A production-deployed multi-page corporate website for **Hieren Energy**, an Indonesian renewable energy company specialising in solar panel systems, wind turbines, and hybrid green energy solutions. Built with Astro's island architecture to achieve near-zero JavaScript overhead, the site serves as the primary digital presence for the company — targeting SMEs, households, and underserved communities (Daerah 3T) across Indonesia through a Zero Capex financing model.
@@ -129,6 +135,7 @@ A production-deployed multi-page corporate website for **Hieren Energy**, an Ind
 - **SEO-complete page metadata** — every route has unique `title`, `description`, `keywords`, and `ogImage` properties set through a shared `Layout` component
 - **Responsive Tailwind CSS v4 design** using utility-first grid/flex layouts, consistent orange brand palette, and hover/transition micro-interactions throughout
 
+**Preview:**
 ![IMG_1](hieren1.png)
 ![IMG_2](hieren2.png)
 ![IMG_3](hieren3.png)
@@ -146,6 +153,8 @@ A production-deployed multi-page corporate website for **Hieren Energy**, an Ind
 **Tech Stack:** Laravel 12 · PHP 8.2 · React 19 (TypeScript) · Inertia.js · Tailwind CSS v4 · Laravel Reverb (WebSocket) · MySQL · Vite · Radix UI · Pusher-JS
 
 ![image](ctf_main.png)
+
+**Live Project:** [ctf.latihaja.com](https://ctf.latihaja.com)
 
 **Description:**
 A full-stack, team-based Capture The Flag (CTF) competition platform built for cybersecurity events. Designed with a Jeopardy-style challenge structure, the system enables admins to fully manage events, challenges, teams, and participants while providing competitors with a real-time scoreboard and flag submission interface. The frontend is rendered as a SPA via Inertia.js with no separate API layer, and real-time updates are pushed via Laravel Reverb WebSockets.
@@ -176,3 +185,64 @@ A full-stack, team-based Capture The Flag (CTF) competition platform built for c
 ![image](ctf_6.png)
 ![image](ctf_7.png)
 ![image](ctf_8.png)
+
+---
+
+## 5. E-Kantin — Digital Canteen Ordering System
+
+**Tech Stack:** Laravel 12 · PHP 8.2 · React 19 · TypeScript · Inertia.js (SPA) · Tailwind CSS v4 · Filament v3 · MySQL · Midtrans Snap API · Laravel Sanctum · Google OAuth (Socialite) · Vite · Radix UI
+
+![image](ekantin_main.png)
+
+**Live Project:** [e-kantin.hieren.id](https://e-kantin.hieren.id)
+
+**Description:**
+
+E-Kantin is a full-stack **multi-tenant digital canteen marketplace** built for the Faculty of Engineering at Universitas Jenderal Soedirman. It replaces cash-based, queue-heavy canteen transactions with a Single Page Application that connects students, lecturers, and staff to multiple food stalls — all within one unified checkout flow. The system integrates a production-grade payment gateway, automated order lifecycle management, and a dedicated Filament admin panel for each stall operator.
+
+---
+
+**Impact:**
+
+- Eliminates cash handling at the point of sale by providing fully digital payment via QRIS, e-wallets (GoPay, ShopeePay, OVO), and virtual bank transfers through the Midtrans Snap API
+- Reduces order abandonment with an automated 1-hour countdown timer that cancels unpaid orders and restores stock automatically, removing the need for manual operator intervention
+- Enables a paperless, real-time inventory workflow across multiple stalls, lowering operational overhead for canteen staff
+- Delivers a cross-device responsive UI (mobile + desktop) with instant search and real-time cart updates, reducing friction in the ordering experience for ~hundreds of campus users
+
+---
+
+**Key Contributions & Features:**
+
+- **Multi-tenant marketplace architecture** — multiple independent stalls operate under one platform, each with isolated management panels; supports multi-store checkout in a single transaction
+- **Midtrans Snap integration** — full payment gateway pipeline: token generation, Snap popup, and automated webhook-based payment verification with status reconciliation
+- **Google OAuth SSO** — frictionless one-click login and registration via `laravel/socialite` and `@react-oauth/google`, alongside conventional email/password auth secured by Laravel Sanctum
+- **Automated order lifecycle** — queue-driven auto-cancellation of pending orders after 1 hour with atomic stock rollback, implemented via Laravel Jobs and Actions
+- **Real-time cart & search** — client-side cart state management with group-by-store rendering, select-all multi-item checkout, and instant menu/stall search without page reloads
+- **Rating, review & like system** — per-menu star ratings with review CRUD, like/favorite toggle, and aggregate display of average rating and total sold
+- **Filament v3 admin panel** — role-separated dashboards with widgets for daily orders, revenue totals, order-status pie charts, and best-selling menu bar charts; resource management for Shops, Menus, Orders, Transactions, Expenses, and Settlements
+- **Image optimization pipeline** — server-side image processing via `spatie/laravel-image-optimizer` to keep page load times low
+- **Type-safe frontend** — full TypeScript coverage with strict ESLint (typescript-eslint) and Prettier enforced on all React components; Radix UI primitives used for accessible, unstyled component foundations
+- **Trend analytics** — sales trend data via `flowframe/laravel-trend` surfaced in the admin dashboard with chart visualizations
+
+**Preview:**
+![IMG_1](ekantin1.png)
+![IMG_2](ekantin2.png)
+![IMG_3](ekantin3.png)
+![IMG_4](ekantin4.png)
+![IMG_5](ekantin5.png)
+![IMG_6](ekantin6.png)
+![IMG_7](ekantin7.png)
+![IMG_8](ekantin8.png)
+![IMG_9](ekantin9.png)
+![IMG_10](ekantin10.png)
+![IMG_11](ekantin11.png)
+![IMG_12](ekantin12.png)
+![IMG_13](ekantin13.png)
+![IMG_14](ekantin14.png)
+![IMG_15](ekantin15.png)
+![IMG_16](ekantin16.png)
+![IMG_17](ekantin17.png)
+![IMG_18](ekantin18.png)
+![IMG_19](ekantin19.png)
+![IMG_20](ekantin20.png)
+![IMG_21](ekantin21.png)
