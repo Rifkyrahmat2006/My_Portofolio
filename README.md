@@ -2,9 +2,9 @@
 
 ## 1. e-Bank Sampah Cipta Muri — Digital Waste Bank Management System
 
-![image](ciptamurimain.png)
-
 **Tech Stack:** PHP 8.2 · Laravel 12 · Filament 3 · React 19 · TypeScript · Inertia.js · Tailwind CSS · Radix UI · Framer Motion · Google Gemini AI · Laravel Reverb (WebSocket) · Spatie Permissions · Laravel Sanctum · Vite · PestPHP · SQLite / MySQL
+
+![image](ciptamurimain.png)
 
 ---
 
@@ -102,3 +102,77 @@ A fully static, multi-page event portal built for the Soedirman Student Summit 2
 ![IMG_6](s3_6.png)
 ![IMG_7](s3_7.png)
 ![IMG_8](s3_8.png)
+
+---
+
+# 3. Hieren Company — Renewable Energy Corporate Website
+
+**Tech Stack:** Astro 5 · Tailwind CSS v4 · TypeScript · AOS (Animate On Scroll) · Vercel
+
+![image](hieren_main.png)
+
+**Description:**
+A production-deployed multi-page corporate website for **Hieren Energy**, an Indonesian renewable energy company specialising in solar panel systems, wind turbines, and hybrid green energy solutions. Built with Astro's island architecture to achieve near-zero JavaScript overhead, the site serves as the primary digital presence for the company — targeting SMEs, households, and underserved communities (Daerah 3T) across Indonesia through a Zero Capex financing model.
+
+**Impact:**
+- Deployed to production via Vercel, serving as the official public-facing platform for Hieren Energy's client acquisition and brand credibility in the Indonesian renewable energy market
+- Full SEO optimisation (meta tags, Open Graph, structured keywords) targeting high-intent queries for solar panel installation and renewable energy services across Central Java
+- Bilingual (Indonesian/English) support broadens reach to international investors and partners
+
+**Key Contributions & Features:**
+- **Multi-page architecture** spanning 9 routes: Home, About, Solutions, Technical Info, FAQ, Team, Our Complete Solutions, Contact, and a custom 404 page
+- **Zero Capex financing model showcase** — dedicated pages explaining lease, fixed rental, and flexible investment models with no upfront cost for end users
+- **Bilingual i18n switcher** — client-side language toggle (ID/EN) persisted via `localStorage`, dynamically updating all `data-translate` elements without a full page reload
+- **AOS (Animate On Scroll)** integrated for scroll-triggered entrance animations across sections, enhancing perceived performance and UX polish
+- **Modular Astro component system** — reusable `Navbar`, `Hero`, `Keunggulan` (Advantages), `Testimonials`, and `Solutions` components with clear separation of concerns
+- **Embedded Google Maps** with real office coordinates (Purwokerto, Jawa Tengah) for location credibility
+- **SEO-complete page metadata** — every route has unique `title`, `description`, `keywords`, and `ogImage` properties set through a shared `Layout` component
+- **Responsive Tailwind CSS v4 design** using utility-first grid/flex layouts, consistent orange brand palette, and hover/transition micro-interactions throughout
+
+![IMG_1](hieren1.png)
+![IMG_2](hieren2.png)
+![IMG_3](hieren3.png)
+![IMG_4](hieren4.png)
+![IMG_5](hieren5.png)
+![IMG_6](hieren6.png)
+![IMG_7](hieren7.png)
+![IMG_8](hieren8.png)
+![IMG_9](hieren9.png)
+
+---
+
+## 4. CTF Digiyok — Jeopardy-Style Capture The Flag Platform
+
+**Tech Stack:** Laravel 12 · PHP 8.2 · React 19 (TypeScript) · Inertia.js · Tailwind CSS v4 · Laravel Reverb (WebSocket) · MySQL · Vite · Radix UI · Pusher-JS
+
+![image](ctf_main.png)
+
+**Description:**
+A full-stack, team-based Capture The Flag (CTF) competition platform built for cybersecurity events. Designed with a Jeopardy-style challenge structure, the system enables admins to fully manage events, challenges, teams, and participants while providing competitors with a real-time scoreboard and flag submission interface. The frontend is rendered as a SPA via Inertia.js with no separate API layer, and real-time updates are pushed via Laravel Reverb WebSockets.
+
+**Impact:**
+- Eliminated manual scorekeeping by automating team-based scoring with server-side flag validation using hashed comparisons — flags are never exposed to the client
+- Real-time scoreboard powered by Laravel Reverb delivers live rank updates on every successful solve, removing the need for polling or page refreshes
+- Rate-limiting (1 submission per 3 seconds per team) prevents brute-force flag guessing at the infrastructure level
+- Race condition safeguards ensure a challenge can only be solved once per team, even under concurrent submissions
+- Admin-controlled user/team provisioning eliminates public registration attack surface while remaining architecturally extensible
+
+**Key Contributions & Features:**
+- **Admin Panel:** Full CRUD for users, teams, challenges, and events; submission log visibility; publish/unpublish challenge toggles; writeup management
+- **Real-time Scoreboard:** Event-driven (`ScoreboardUpdated`) broadcast via `scoreboard.global` WebSocket channel, surfacing team rank, score, and last solve time
+- **Secure Flag Submission:** Server-side hash comparison (SHA/bcrypt), case-sensitive matching, one-solve-per-team enforcement, incorrect attempts logged without score penalty
+- **Challenge System:** Category-based challenges (Web, Crypto, Forensic, Reverse, Misc) with fixed scoring, optional inter-challenge dependencies, and per-challenge publish control
+- **Writeup Module:** Post-event writeup submission and review per challenge, supporting knowledge sharing among participants
+- **Countdown Timer:** Event time management with real-time countdown displayed to participants
+- **Role-based Access Control:** Middleware-enforced `admin` vs `participant` roles — admins are fully isolated from competition scoring
+- **File Upload Support:** Challenge attachments with server-side validation and storage
+- **SPA Architecture:** Inertia.js + React 19 with TypeScript delivers a seamless single-page experience without a separate REST/GraphQL API, reducing round-trips and complexity
+
+![image](ctf_1.png)
+![image](ctf_2.png)
+![image](ctf_3.png)
+![image](ctf_4.png)
+![image](ctf_5.png)
+![image](ctf_6.png)
+![image](ctf_7.png)
+![image](ctf_8.png)
